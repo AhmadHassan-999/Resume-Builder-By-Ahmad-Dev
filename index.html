@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResumeForge — Build Your Resume</title>
+  <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/909/909212.png" type="image/x-icon"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">Resume<span>Forge</span></div>
+      <span class="header-tagline">Build. Preview. Download.</span>
+    </div>
+    <div class="header-right">
+      <div class="template-switcher">
+        <span>Template:</span>
+        <button class="tmpl-btn active" data-tmpl="modern" onclick="switchTemplate('modern')">Modern</button>
+        <button class="tmpl-btn" data-tmpl="classic" onclick="switchTemplate('classic')">Classic</button>
+        <button class="tmpl-btn" data-tmpl="minimal" onclick="switchTemplate('minimal')">Minimal</button>
+      </div>
+      <button class="btn-download" onclick="downloadPDF()">
+        <i class="fas fa-download"></i> Download PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="app-layout">
+
+    <!-- LEFT: FORM PANEL -->
+    <aside class="form-panel" id="formPanel">
+      <div class="panel-scroll">
+
+        <!-- TABS -->
+        <div class="form-tabs">
+          <button class="tab-btn active" onclick="switchTab('personal', this)"><i class="fas fa-user"></i> Personal</button>
+          <button class="tab-btn" onclick="switchTab('experience', this)"><i class="fas fa-briefcase"></i> Experience</button>
+          <button class="tab-btn" onclick="switchTab('education', this)"><i class="fas fa-graduation-cap"></i> Education</button>
+          <button class="tab-btn" onclick="switchTab('skills', this)"><i class="fas fa-code"></i> Skills</button>
+          <button class="tab-btn" onclick="switchTab('extras', this)"><i class="fas fa-plus-circle"></i> Extras</button>
+        </div>
+
+        <!-- TAB: PERSONAL -->
+        <div class="tab-content active" id="tab-personal">
+          <div class="section-title"><i class="fas fa-user-circle"></i> Personal Information</div>
+
+          <div class="field-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Ahmad Hassan" oninput="updatePreview()"/>
+          </div>
+          <div class="field-group">
+            <label>Job Title</label>
+            <input type="text" id="jobTitle" placeholder="Full Stack Developer" oninput="updatePreview()"/>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="you@example.com" oninput="updatePreview()"/>
+            </div>
+            <div class="field-group">
+              <label>Phone</label>
+              <input type="tel" id="phone" placeholder="+92 300 0000000" oninput="updatePreview()"/>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Location</label>
+              <input type="text" id="location" placeholder="Lahore, Pakistan" oninput="updatePreview()"/>
+            </div>
+            <div class="field-group">
+              <label>Website / Portfolio</label>
+              <input type="text" id="website" placeholder="ahmad-portfolio-js.netlify.app" oninput="updatePreview()"/>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>LinkedIn</label>
+              <input type="text" id="linkedin" placeholder="linkedin.com/in/ahmadhassan" oninput="updatePreview()"/>
+            </div>
+            <div class="field-group">
+              <label>GitHub</label>
+              <input type="text" id="github" placeholder="github.com/AhmadHassan-999" oninput="updatePreview()"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Professional Summary</label>
+            <textarea id="summary" rows="4" placeholder="Write a short professional bio about yourself..." oninput="updatePreview()"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB: EXPERIENCE -->
+        <div class="tab-content" id="tab-experience">
+          <div class="section-title"><i class="fas fa-briefcase"></i> Work Experience</div>
+          <div id="experienceList"></div>
+          <button class="btn-add" onclick="addExperience()"><i class="fas fa-plus"></i> Add Experience</button>
+        </div>
+
+        <!-- TAB: EDUCATION -->
+        <div class="tab-content" id="tab-education">
+          <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+          <div id="educationList"></div>
+          <button class="btn-add" onclick="addEducation()"><i class="fas fa-plus"></i> Add Education</button>
+        </div>
+
+        <!-- TAB: SKILLS -->
+        <div class="tab-content" id="tab-skills">
+          <div class="section-title"><i class="fas fa-code"></i> Skills</div>
+          <div class="field-group">
+            <label>Add Skill</label>
+            <div class="skill-input-wrap">
+              <input type="text" id="skillInput" placeholder="e.g. JavaScript" onkeydown="if(event.key==='Enter') addSkill()"/>
+              <select id="skillLevel">
+                <option value="Expert">Expert</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Beginner">Beginner</option>
+              </select>
+              <button onclick="addSkill()"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+          <div class="skills-tags" id="skillsTags"></div>
+
+          <div class="section-title" style="margin-top:24px"><i class="fas fa-language"></i> Languages</div>
+          <div class="field-group">
+            <div class="skill-input-wrap">
+              <input type="text" id="langInput" placeholder="e.g. English" onkeydown="if(event.key==='Enter') addLanguage()"/>
+              <select id="langLevel">
+                <option value="Native">Native</option>
+                <option value="Fluent">Fluent</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Basic">Basic</option>
+              </select>
+              <button onclick="addLanguage()"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+          <div class="skills-tags" id="langTags"></div>
+        </div>
+
+        <!-- TAB: EXTRAS -->
+        <div class="tab-content" id="tab-extras">
+          <div class="section-title"><i class="fas fa-award"></i> Certifications</div>
+          <div id="certList"></div>
+          <button class="btn-add" onclick="addCert()"><i class="fas fa-plus"></i> Add Certification</button>
+
+          <div class="section-title" style="margin-top:28px"><i class="fas fa-project-diagram"></i> Projects</div>
+          <div id="projectList"></div>
+          <button class="btn-add" onclick="addProject()"><i class="fas fa-plus"></i> Add Project</button>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT: PREVIEW PANEL -->
+    <section class="preview-panel">
+      <div class="preview-toolbar">
+        <span class="preview-label"><i class="fas fa-eye"></i> Live Preview</span>
+        <div class="zoom-controls">
+          <button onclick="zoomOut()"><i class="fas fa-minus"></i></button>
+          <span id="zoomLevel">90%</span>
+          <button onclick="zoomIn()"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+      <div class="preview-scroll">
+        <div class="preview-wrapper" id="previewWrapper">
+          <div class="resume-page" id="resumePage">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
